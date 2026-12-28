@@ -1,0 +1,34 @@
+{
+  "title": "The Grothendieck–Serre kernel for SL1(D) and stable SK1 in unbounded dimension over excellent regular local bases of dimension at most five",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "We prove that the Grothendieck–Serre kernel for SL1(D) is trivial and that the map on stable SK1 from D to its generic fibre is surjective for every Azumaya algebra D over a local ring R of arbitrary dimension admitting a regular local homomorphism from an excellent regular local ring B of dimension at most five. The base may be ramified, the residue characteristic may divide the generic index, and D need not descend to B. For any regular local homomorphism of Noetherian regular local rings, without excellence or dimension bounds, localization at the generic point P of the closed fibre induces J(R,D) ≃ J(R_P,D_P). Here J is the image of the Grothendieck group of finite right D-modules supported in codimension at least two in the Grothendieck group of finite right D-modules torsion over R. The localized ring has dimension equal to that of B. The proof uses projective vanishing for perfect coefficients on local complete intersections and resolution of singularities through dimension three. The general ramified case in dimension at least six without such a presentation remains open.",
+  "keywords": [
+    "Grothendieck–Serre conjecture",
+    "Azumaya algebras",
+    "reduced norms",
+    "stable SK1",
+    "regular local rings",
+    "algebraic K-theory",
+    "relative localization"
+  ]
+}

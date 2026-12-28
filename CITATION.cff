@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the preprint using the preferred citation when referring to the results or the accompanying finite checks."
+title: "The Grothendieck–Serre kernel for SL1(D) and stable SK1 in unbounded dimension over excellent regular local bases of dimension at most five"
+version: "1.0.0"
+date-released: "2026-12-28"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+preferred-citation:
+  type: unpublished
+  title: "The Grothendieck–Serre kernel for SL1(D) and stable SK1 in unbounded dimension over excellent regular local bases of dimension at most five"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  notes: "Preprint. Relative localization J(R,D) ≃ J(R_P,D_P)."
+keywords:
+  - Grothendieck–Serre conjecture
+  - Azumaya algebras
+  - reduced norms
+  - stable SK1
+  - regular local rings
+  - algebraic K-theory
+  - relative localization

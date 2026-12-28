@@ -1,0 +1,1688 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.92in,centering,
+            headheight=14pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,44,62}
+\usepackage[unicode,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+ pdftitle={The Grothendieck--Serre kernel for SL1(D) and stable SK1 in unbounded dimension over excellent regular local bases of dimension at most five},
+ pdfsubject={Relative localization of J at the generic point of the closed fibre},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfkeywords={Grothendieck--Serre conjecture, Azumaya algebras, reduced norms, algebraic K-theory, regular local rings}}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\hfil\small\scshape Relative localization for Azumaya algebras\hfil}%
+  \def\@evenhead{\hfil\small\scshape Qian Peng and Peiwei Wu\hfil}%
+  \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\raggedbottom
+\setlength{\emergencystretch}{1.35em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=5000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\htp}{ht}
+\DeclareMathOperator{\Nrd}{Nrd}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\End}{End}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SK}{\mathrm{SK}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\llp}{\mathfrak l}
+\newcommand{\hh}{\mathcal H\!om}
+\newcommand{\tors}{H^1_{\mathrm{fppf}}}
+\newcommand{\iso}{\xrightarrow{\ \sim\ }}
+\title{\LARGE\bfseries
+The Grothendieck--Serre kernel for $\SL_1(D)$\\
+and stable $\SK_1$ in unbounded dimension\\[2pt]
+\Large over excellent regular local bases of dimension at most five\\[7pt]
+\large\mdseries Relative localization \(\boldsymbol{J(R,D)\simeq J(R_P,D_P)}\)}
+\author{Qian Peng\thanks{Corresponding author. E-mail: \texttt{qianpeng@student.unimelb.edu.au}.}\qquad Peiwei Wu}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the Grothendieck--Serre kernel for $\SL_1(D)$ is trivial
+and that stable $\SK_1(D)\to\SK_1(D_{\Frac R})$ is surjective for every
+Azumaya algebra $D$ over a local ring $R$ of arbitrary dimension
+admitting a regular local homomorphism from an excellent regular local
+ring $B$ of dimension at most five.
+The base may be ramified, the residue characteristic may divide the
+generic index, and $D$ need not descend to $B$.
+For any regular local homomorphism of regular local rings, without
+excellence or dimension bounds, localization at the generic point
+$P=\mathfrak m_B R$ of the closed fibre induces
+$J(R,D)\simeq J(R_P,D_P)$. Here $J$ is the image of modules supported
+in codimension at least two in the Grothendieck group of finite right
+$D$-modules torsion over $R$. Since $\dim R_P=\dim B$, the only
+resolutions of singularities needed for the first assertion have dimension
+at most three. The general ramified case in dimension at least six
+without such a presentation remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $R$ be a Noetherian regular local ring with maximal ideal $\mm$,
+residue field $k$ and fraction field $K$. Let $D$ be an Azumaya
+$R$-algebra of degree $n$. Suppose that $u\in R^\times$ and that the
+equation $\Nrd(x)=u$ has a solution in $D_K^\times$. Can one find a
+solution in $D^\times$? A second question arises even for $u=1$. Given
+a particular generic solution, can one lift its \emph{stable class}?
+Throughout, $D_A=D\otimes_R A$ for a commutative $R$-algebra $A$, and
+we use the same subscript convention for pullback to schemes. We put
+\[
+ K_1(C)=\GL_\infty(C)_{\mathrm{ab}},\qquad
+ \SK_1(D_A)=\ker\bigl(K_1(D_A)\xrightarrow{\Nrd} A^\times\bigr).
+\]
+The norm on an invertible matrix is its reduced norm in the corresponding
+matrix algebra. The two questions are measured respectively by
+\[
+ U_D=\frac{R^\times\cap\Nrd(D_K^\times)}{\Nrd(D^\times)}
+ \quad\text{and}\quad
+ \frac{\SK_1(D_K)}{\im\bigl(\SK_1(D)\to\SK_1(D_K)\bigr)}.
+\]
+The first group identifies with the neutral fibre of restriction on
+$\SL_1(D)$-torsors. We work in the fppf topology.
+
+\begin{theorem}[Unbounded total dimension]\label{thm:main}
+Let $(B,\bb)\to(R,\mm)$ be a flat local homomorphism of Noetherian
+local rings with geometrically regular fibres. Suppose that $B$ is
+excellent regular local and $\dim B\le5$. For every Azumaya $R$-algebra
+$D$ one has
+\begin{equation}\label{eq:main}
+ \begin{gathered}
+ \ker\bigl(\tors(R,\SL_1(D))\longrightarrow
+                \tors(K,\SL_1(D_K))\bigr)=\{1\},\\
+ \SK_1(D)\longrightarrow \SK_1(D_K)\quad\text{is surjective}.
+ \end{gathered}
+\end{equation}
+Equivalently, every class in $K_1(D_K)$ whose reduced norm belongs to
+$R^\times$ comes from $K_1(D)$. The conclusions also hold if excellence
+of $B$ is replaced by excellence of $R_{\bb R}$.
+\end{theorem}
+
+We call a flat local map with geometrically regular fibres a
+\emph{regular local homomorphism}. All rings serving as bases are
+commutative and Noetherian. Under the hypotheses on the map and the
+regularity of $B$, the ring $R$ is regular. Indeed, parameters of $B$
+together with lifts of parameters of the regular closed fibre generate
+$\mm$, and the flat local dimension formula gives their number as
+$\dim R$. In particular $P=\bb R$ is prime. The parameters of $B$
+form a regular sequence generating $PR_P$, so
+\begin{equation}\label{eq:dim}
+                         \dim R_P=\dim B.
+\end{equation}
+
+The advantage of \eqref{eq:dim} can already be seen over
+$B=(\ZZ_{(3)}[a,b]/(3-ab))_{(a,b)}$. Adjoin four variables and
+localize at the origin. A prime of height two can now carry a
+four-dimensional support on which the index drops from three to one.
+In Section~\ref{sec:example} we give such a prime and a degree-three
+algebra whose Brauer class varies with the new coordinates. After
+localization at $P$ every support of codimension at least two has
+dimension at most zero. The issue is to show that localization loses
+no obstruction, even when the algebra varies.
+
+\subsection{The relative statement}
+
+For $c\ge0$ let $\MM^c(R,D)$ be the Serre category of finite right
+$D$-modules whose support on $\Spec R$ has codimension at least $c$.
+Write
+\[
+ H^c(R,D)=G_0(\MM^c(R,D)),\quad
+ E^c(R,D)=\im(H^c(R,D)\to H^{c-1}(R,D))\quad(c\ge1).
+\]
+The superscript is a support bound. In particular $H^1(R,D)$ is the
+Grothendieck group of modules torsion over the ground ring. For a discrete
+valuation ring with $D=R$, length identifies it with $\ZZ$. Set $J(R,D)=E^2(R,D)$.
+We shall prove the exact sequence
+\begin{equation}\label{eq:joint}
+ 0\longrightarrow\frac{\SK_1(D_K)}{\im\SK_1(D)}
+ \longrightarrow J(R,D)\xrightarrow{\ \Nrd\ } U_D\longrightarrow 1 .
+\end{equation}
+Thus the desired conclusions require precisely the vanishing of the
+image in $H^1$. The group $H^2$ may itself be nonzero.
+
+\begin{theorem}[Relative localization]\label{thm:rel}
+Let $(B,\bb)\to R$ be a regular local homomorphism of regular local
+rings and $P=\bb R$. For every Azumaya algebra $D$ over $R$,
+localization induces an isomorphism
+\begin{equation}\label{eq:rel}
+                   J(R,D)\iso J(R_P,D_P).
+\end{equation}
+There is no dimension or excellence hypothesis. If the map is
+essentially smooth, localization induces isomorphisms
+\begin{equation}\label{eq:adj}
+                   E^c(R,D)\iso E^c(R_P,D_P)
+                   \qquad(c\ge1).
+\end{equation}
+In this latter case every $M\in\MM^c(R,D)$ with $M_P=0$ has zero
+class in $H^{c-1}(R,D)$.
+\end{theorem}
+
+For essentially smooth maps the hypotheses of Theorem~\ref{thm:main}
+will in fact imply $E^c(R,D)=0$ for every $c\ge1$. The assertion for
+general regular maps in \eqref{eq:rel} concerns $c=2$. Neither
+theorem asserts injectivity on stable $\SK_1$.
+
+\subsection{Relation to earlier work}
+
+For rings containing a field the torsor assertion follows from the
+results of Fedorov--Panin and Panin \cite{FP,Panin}. The reduced norm
+problem for Azumaya algebras was studied by Panin--Suslin \cite{PS}.
+Over a mixed-characteristic discrete valuation ring, Panin
+\cite{PaninD} proves the norm assertion for geometrically regular
+semilocal integral algebras. His proof gives exactness at generic
+$K_1$ for the semilocal rings at finitely many closed points of a
+smooth affine integral scheme over the discrete valuation ring.
+By \eqref{eq:val}, this also gives the stable assertion in that case.
+Liu's unramified theorem \cite[Theorem~1.3]{Liu} addresses the torsor
+question for reductive groups over semilocal rings geometrically
+regular over a Dedekind ring. Both mixed-characteristic comparisons use
+a one-dimensional base.
+
+The closest dimension bound for both questions is due to Wu and Peng
+\cite[Theorems~1.1 and~1.2]{WP}. They treat excellent regular local
+rings of \emph{total} dimension at most five. For $R$ essentially of
+finite type over $\ZZ_{(p)}$ with residue characteristic $p$, their
+arithmetic theorem also applies in arbitrary dimension if
+\[
+ v_p(\ind D_{\kappa(\qq)})=v_p(\ind D_K)
+ \quad\text{for every }\qq\text{ with }\htp\qq\ge2,\quad
+                                      \dim R/\qq\ge4 .
+\]
+The example above violates this condition. Theorem~\ref{thm:main}
+places the bound on a regular base and imposes no condition on the
+indices. We use the obstruction sequence and the two projective
+constructions of \cite[Sections~2--6]{WP}, giving the arguments here
+and extending the geometric induction to singular local complete
+intersections with perfect coefficients.
+
+The relative argument belongs to the tradition of Quillen's
+effacement method \cite{Quillen} and the smooth relative Gersten
+theorem over a discrete valuation ring of Gillet--Levine \cite{GL}.
+For ordinary Quillen theory Skalit \cite[Theorem~4.5]{Skalit} proves
+vanishing of Gersten cohomology above the base dimension for a regular
+map with Henselian local target. The groups in \eqref{eq:adj} are
+images of adjacent support maps with Azumaya coefficients. We compare
+them at the generic point of the closed fibre, with no Henselian
+hypothesis.
+
+\subsection{Outline of the proof}
+
+Section~\ref{sec:joint} translates the lifting problem into a support
+calculation. In Section~\ref{sec:smooth} we project a support missing
+$P$ onto the base of a smooth relative curve. Its graph is Cartier.
+An \'etale neighbourhood identifies the two pullbacks of $D$ while
+retaining precisely one copy of the graph. In a finite closure the
+graph then has a single equation. This gives an integral relation
+with coefficient one. Cancellation of the top multiplicities proves
+\eqref{eq:adj}.
+
+Section~\ref{sec:regular} proves \eqref{eq:rel} by smooth approximation.
+The maps from the approximating rings to $R$ may have kernels. A
+specialization along a flag of discrete valuation rings takes care of
+this point. Sections~\ref{sec:perfect}--\ref{sec:small} prove the
+projective vanishing and apply resolution to supports of dimension
+at most three. The last sections give mixed-characteristic examples,
+a criterion in dimension six and consequences for central quotients.
+
+\section{The obstruction in codimension two}\label{sec:joint}
+
+We first work over an arbitrary regular local ring $R$ of dimension $d$.
+Ranks of modules refer to their underlying modules over the centre.
+For a prime $\qq$ put $i_{\qq}=\ind(D_{\kappa(\qq)})$, and write
+$i_0=\ind(D_K)$. A simple right module over $D_{\kappa(\qq)}$ has
+dimension $n i_{\qq}$ over $\kappa(\qq)$, by the matrix description
+over a division algebra. Fix a full $D_{R/\qq}$-lattice $L_{\qq}$ in
+one such simple module. One obtains a lattice by taking the span over
+$D_{R/\qq}$ of a finite set of generators over the field algebra.
+
+\begin{lemma}[Top multiplicities]\label{lem:length}
+For $j\ge0$ there is an exact sequence
+\[
+ H^{j+1}(R,D)\longrightarrow H^j(R,D)
+ \xrightarrow{\ (\lambda_{\qq})\ }
+ \bigoplus_{\htp\qq=j}\ZZ\longrightarrow0 ,
+\]
+where $\lambda_{\qq}$ is composition length over $D_{R_{\qq}}$ after
+localization. If both categories are restricted to modules $M$ with
+$M_P=0$ for a fixed prime $P$, the same sequence is exact with the
+sum restricted to $\qq\not\subseteq P$.
+\end{lemma}
+
+\begin{proof}
+For $M\in\MM^j$ the indicated localizations have finite length,
+and only finitely many are nonzero. At one such prime choose a simple
+submodule $S\subset M_{\qq}$. It is killed by $\qq$. Inside
+$(0:_M\qq)$ take the inverse image $N$ of $S$ under localization.
+Since $\qq$ is finitely generated, taking its annihilator commutes
+with localization, so $N_{\qq}=S$. The kernel of $N\to S$ is
+supported properly inside $V(\qq)$, while the image is a full lattice.
+After identifying $S$ with the chosen simple module, intersecting
+these two lattices shows that their classes agree modulo deeper
+supports. Replacing $M$ by $M/N$ removes one composition factor at
+$\qq$ without changing any other length in height $j$. Induction
+on the sum of the lengths gives
+\[
+ [M]\equiv \sum_{\htp\qq=j}\lambda_{\qq}(M)[L_{\qq}]
+                    \pmod{\im H^{j+1}} .
+\]
+The lattices map to the standard basis. All modules used here are
+supported on the original support, including the comparison lattices.
+This proves both assertions, also for differences of classes.
+\end{proof}
+
+\begin{lemma}[Projectives and norms]\label{lem:proj}
+Finite right $D$-modules have finite projective resolutions.
+If two finite projective right $D$-modules have ordered ranks, the
+smaller is a summand of the larger, and equality of ranks gives an
+isomorphism. There is a projective of rank $ni_0$. Moreover
+\[
+                  \Nrd(K_1(D))=\Nrd(D^\times).
+\]
+\end{lemma}
+
+\begin{proof}
+Resolve by finite free modules until the syzygy is projective over
+$R$, using finite global dimension of a regular local ring.
+Separability of $D$ makes that syzygy projective over $D$.
+Over the simple Artinian closed fibre the rank inequality gives a
+surjection. Lift it by projectivity of the source. Nakayama's lemma
+gives surjectivity over $R$, and projectivity of the target gives a
+splitting. Equal ranks leave zero kernel. Applying this comparison to
+the even and odd sums in a projective resolution of $L_{(0)}$ leaves
+a projective of rank $ni_0$. Its fibre at $\qq$ shows $i_{\qq}\mid i_0$.
+
+For the norm assertion consider the first block column of an
+invertible matrix modulo $\mm$. Write the residue algebra as
+$\End_{\Delta}(W)$ over a division algebra $\Delta$. Let $A$ be the
+top block and $T$ the stack of the others. The restriction of $T$
+to $\ker A$ is injective. Choose a linear map $S$ into a complement
+of $\im A$ whose restriction to $T(\ker A)$ identifies that space
+with the complement. Then $A+ST$ is invertible, since the two
+summands take values in complementary spaces and have trivial common
+kernel. Lift the block row operation to $D$. The resulting pivot is
+a unit by Nakayama's lemma applied to multiplication on $D$. Row and
+column elimination now reduce the matrix to a diagonal one.
+Elementary matrices have norm one, and the product of the diagonal
+norms is the norm of the product of the diagonal units. This argument
+applies over $K$ as well.
+\end{proof}
+
+\begin{proposition}\label{prop:obs}
+The boundary in localization identifies $H^1(R,D)$ with
+$K_1(D_K)/\im K_1(D)$. Under this identification $J(R,D)$ consists
+of the cosets whose representatives have norm in $R^\times$.
+The identifications commute with localization, and \eqref{eq:joint}
+is exact.
+\end{proposition}
+
+\begin{proof}
+Apply Quillen localization to the subcategory of modules torsion over
+$R$, and use resolution \cite[Sections~4, 5 and~7]{Quillen}. This gives
+\[
+ K_1(D)\longrightarrow K_1(D_K)\xrightarrow{\partial}H^1(R,D)
+ \longrightarrow K_0(D)\longrightarrow K_0(D_K).
+\]
+The last map is injective by rank comparison. Choose the sign of
+$\partial$ so that a generically invertible integral matrix contributes
+its cokernel. For $A/h\in\GL_l(D_K)$, with $A$ integral and
+$0\ne h\in R$, subtract the cokernel of $hI_l$ from that of $A$.
+This description also gives compatibility with localization.
+
+At a height-one prime $\llp$, ordinary length over the discrete
+valuation ring $R_{\llp}$ of the resulting virtual module is
+$n\,v_{\llp}(\Nrd(A/h))$. Indeed the determinant of the underlying
+linear action is the $n$th power of the reduced norm, as one sees
+after splitting by acting on $n$ columns of height $ln$.
+One simple factor contributes ordinary length $ni_{\llp}$. Hence
+\begin{equation}\label{eq:val}
+ \lambda_{\llp}(\partial\xi)=
+             \frac{v_{\llp}(\Nrd \xi)}{i_{\llp}} .
+\end{equation}
+This is an identity of integers in every residue characteristic.
+By Lemma~\ref{lem:length} membership in $J$ amounts to the vanishing
+of all these lengths. Normality applied to the norm and its inverse
+identifies this condition with $\Nrd(\xi)\in R^\times$.
+
+By Lemma~\ref{lem:proj}, taking norms modulo $\Nrd(D^\times)$ now
+gives a surjection onto $U_D$. If the norm of a representative is
+$\Nrd(a)$ with $a\in D^\times$, multiplication by $[a]^{-1}$ gives
+a representative of norm one. An integral class of generic norm one
+has integral norm one because $R^\times\to K^\times$ is injective.
+This proves \eqref{eq:joint}.
+\end{proof}
+
+The fppf sequence
+\[
+ 1\longrightarrow\SL_1(D)\longrightarrow\GL_1(D)
+             \xrightarrow{\Nrd}\GG_m\longrightarrow1
+\]
+is exact after splitting, hence exact over $R$. A $\GL_1(D)$-torsor
+is a form of the regular right module. This form is projective of rank
+$n^2$, so Lemma~\ref{lem:proj} makes it trivial. The same holds over
+$K$. The two connecting maps identify the torsor kernel in
+\eqref{eq:main} with $U_D$. In particular \eqref{eq:main} is equivalent
+to $J(R,D)=0$. We use the standard descent and matrix descriptions of
+Azumaya algebras as in \cite{KO,GS}.
+
+\section{Moving a support on a smooth relative curve}\label{sec:smooth}
+
+To kill $[M]$ it would suffice to realize $M$ as the cokernel of an
+injective endomorphism of a finite module with support dimension
+at most one larger. A section of a smooth curve gives the local
+equation for such a construction. Two problems remain. The curve
+used to compare the coefficients may only be quasi-finite over the
+original local scheme, and the two pullbacks of the algebra may agree
+only along the section. We handle finiteness first.
+
+\subsection{A Cartier divisor in a finite closure}
+
+\begin{lemma}\label{lem:finite}
+Let $T=\Spec R$, $W=\Spec(R/\qq)$, $h=\htp\qq\ge1$, and let $w$ be
+the closed point of $W$. Suppose a separated quasi-finite $T$-scheme
+$V$ of finite type contains $W$ over $T$ as an effective Cartier
+divisor. Let $N$ be a coherent right $D_V$-module such that local
+equations of $W$ act injectively on $N$ along $W$. Then
+\[
+                  [N|_W]=0\qquad\text{in }H^{h-1}(R,D).
+\]
+\end{lemma}
+
+\begin{proof}
+Every $T$-map $W\to C$ with $C$ separated over $T$ is a closed
+immersion. It factors as a section of $C\times_T W\to W$, closed by
+separatedness, followed by the closed immersion $C\times_T W\to C$.
+In particular the whole of $W$ remains closed in a finite closure.
+
+By Zariski's Main Theorem \cite{EGA} embed $V$ as an open subscheme
+of a finite $T$-scheme. Remove from $V$ the irreducible components
+that miss $w$, and take the scheme-theoretic closure $C$ of the
+remaining open in that finite scheme. Every point of $W$ generalizes
+$w$, so this operation keeps $W$ and leaves every component of $C$
+through $w$. Continue to denote the open by $V$.
+
+The Cartier equation at $w$ gives
+$\dim\OO_{V,w}=\dim R/\qq+1=d-h+1$. A reduced irreducible component
+of $C$ is finite over its image $\Spec(R/\mathfrak a)$. Its local
+dimension at $w$ is $\dim R/\mathfrak a$ by the dimension formula
+over the universally catenary domain $R/\mathfrak a$. Both the
+generic and the closed residue extensions in that formula are
+algebraic. Thus the entire image of $C$ has dimension at most
+$d-h+1$.
+
+Glue the Cartier ideal on $V$ to the unit ideal on $C\setminus W$.
+The overlap is disjoint from $W$, so this gives an invertible ideal
+on $C$. As $C$ is affine semilocal, the ideal is generated by one
+element $g$. Extend $N$ to a coherent $D_C$-module $\overline N$.
+Indeed, the direct image under the quasi-compact open immersion is
+quasi-coherent and is a union of coherent subsheaves. Finitely many
+local generators on a finite cover give a coherent subsheaf
+restricting to $N$. Take its span under $D_C$.
+Multiplication by $g$ is invertible off $W$ and injective along $W$.
+Writing $i:W\hookrightarrow C$, we get
+\[
+ 0\longrightarrow\overline N\xrightarrow{g}\overline N
+             \longrightarrow i_*(N|_W)\longrightarrow0 .
+\]
+Finite pushforward is exact, and the dimension bound puts all three
+terms in $\MM^{h-1}(R,D)$. The two equal classes cancel.
+\end{proof}
+
+\subsection{Projection away from the generic point}
+
+Assume now that $B\to R$ is essentially smooth. Fix a prime
+$\qq\not\subseteq P$ of height $h$ and a finite right
+$D_{R/\qq}$-module $M$. We construct the data of
+Lemma~\ref{lem:finite} with $N|_W=M$. Write $k_B=B/\bb$.
+
+Realize $R=\OO_{X,x}$ on an affine smooth $B$-scheme. After shrinking
+about $x$, extend $D$ to an Azumaya algebra $\mathcal D$ on $X$.
+Let $Z\subset X$ be the integral closed subscheme defined by the
+contraction of $\qq$, so $W=\Spec\OO_{Z,x}$. Extend $M$, with its
+action, to a coherent $\mathcal D|_Z$-module $\mathcal F$ near $x$.
+These extensions use finite presentations and the openness of the
+Azumaya condition. Shrink further to obtain \'etale coordinates
+$t_1,\ldots,t_m$ on $X$ over $B$. The closed fibre is regular, so
+its components are disjoint. We can retain only the one through $x$.
+This gives an integral closed fibre of dimension $m$. The condition
+$\qq\not\subseteq P$ makes $Z_{k_B}$ a proper closed subset of this
+fibre, of dimension at most $m-1$. Since it contains $x$, we have
+$m\ge1$. We allow $x$ to be nonclosed in the fibre.
+
+The closure of the image of $Z_{k_B}$ in $\AAf^m_{k_B}$ satisfies a
+nonzero polynomial $F$. Choose an integer $L$ greater than every
+individual degree of $F$ and greater than one. Over $B$ make the
+triangular change of coordinates
+\[
+          y_i=t_i-t_m^{L^i}\quad (1\le i<m),\qquad y_m=t_m.
+\]
+On substitution in $F$, a monomial of exponent $\alpha$ has top
+$y_m$-degree $\alpha_m+\sum_{i<m}\alpha_i L^i$. These degrees are
+distinct, and the leading coefficient of the transformed polynomial
+is a nonzero constant. Its zero locus over $k_B$ is therefore finite
+over the first $m-1$ coordinates. This argument works over finite and
+imperfect fields.
+
+Let $S=\AAf_B^{m-1}$ with those coordinates. The map $X\to S$ is
+a smooth relative curve. Its restriction to $Z$ is quasi-finite at
+$x$, since the image of $x$ lies over the closed point of $B$ and
+the original coordinate map is \'etale. Set-theoretic containment in
+the finite hypersurface suffices to bound the fibre dimension.
+The quasi-finite locus is open on $Z$. Shrinking $X$ once more makes
+$Z\to S$ quasi-finite.
+
+\subsection{Preserving the graph and its coefficients}
+
+Form $V_0=T\times_S Z$. It is separated, quasi-finite and of finite
+type over $T$. In $X\times_S Z$ the graph of $Z\hookrightarrow X$
+is a section of a separated smooth relative curve over $Z$. Hence it
+is an effective Cartier divisor. Localization on the first factor
+restricts that graph to $W\subset V_0$. The local Cartier equation
+acts injectively on the pullback of $\mathcal F$. Indeed, before
+localization the quotient in the Cartier ideal sequence is the
+structure sheaf of the graph, flat over $Z$. Thus tensoring the
+sequence over $Z$ with $\mathcal F$ preserves injectivity, and so
+does localization. This is why $M$ may have arbitrary torsion.
+
+The two pullbacks of $\mathcal D$ to $V_0$, from $T$ and from $Z$,
+come with a specified identification on $W$. Their scheme of
+isomorphisms is smooth over $V_0$, since after simultaneous \'etale
+splitting it is $\PGL_n$. We need an identification on a neighbourhood
+that induces the specified one along \emph{all} of $W$.
+
+Choose an affine open about $w$ in $V_0$, and an affine chart on the
+isomorphism scheme about the prescribed point above $w$, \'etale over
+an affine space over that open. Locality of $W$ puts the entire
+specified section in the chart. Lift its affine coordinates from the
+closed subscheme $W$ to the affine open. Pulling the chart back by
+the lifted tuple gives a separated \'etale neighbourhood with a
+section over $W$ and an isomorphism of the pulled-back algebras.
+The section is open and closed in the inverse image of $W$. The
+complementary part of that inverse image is closed in the
+neighbourhood. Remove it to obtain $V\to V_0$. Now the
+scheme-theoretic inverse image of $W$ is exactly the chosen copy.
+
+Pull back $\mathcal F$ from $Z$ to $V$ and transport its action by
+the isomorphism. This gives a right $D_V$-module $N$ with $N|_W=M$.
+The injectivity just proved persists by \'etale flatness. Applying
+Lemma~\ref{lem:finite} gives the integral relation
+\begin{equation}\label{eq:move}
+ [M]=0\quad\text{in }H^{h-1}(R,D)
+       \qquad(\htp\qq=h,\ \qq\not\subseteq P).
+\end{equation}
+
+\subsection{Localization and cancellation}
+
+\begin{lemma}\label{lem:serre}
+For every prime $P$ and every $j\ge0$, localization
+$H^j(R,D)\to H^j(R_P,D_P)$ is onto. Its kernel is generated by
+the classes of $M\in\MM^j(R,D)$ with $M_P=0$.
+\end{lemma}
+
+\begin{proof}
+The localized category is the Serre quotient by the stated subcategory.
+Indeed a finite $D_P$-module contains the $D$-span of a finite set of
+generators. The central annihilator of this lattice is the contraction
+of the localized annihilator, so its support is the closure of the
+localized support. Heights below $P$ are unchanged. A morphism after
+localization can be represented by taking the inverse image of its
+graph in the direct sum of two lattices. Projection to the first
+lattice has kernel and cokernel killed by localization. This gives
+the quotient description, since a morphism vanishes upon localization
+exactly when its image is killed there. The assertions follow from
+exactness of $G_0$ for the quotient.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:adj}]
+Apply Lemma~\ref{lem:length} within the category missing $P$, successively
+in heights $c,c+1,\ldots,d$. Each lattice of height $h\ge c$ dies
+in $H^{h-1}$ by \eqref{eq:move}, hence also in $H^{c-1}$. This proves
+the module assertion of Theorem~\ref{thm:rel}.
+
+Surjectivity on images follows by lifting in $H^c$ using
+Lemma~\ref{lem:serre}. Suppose $\alpha\in E^c(R,D)$ vanishes at $P$.
+In $H^{c-1}$ write it as a difference of classes of modules missing
+$P$. All height-$(c-1)$ lengths of this difference vanish, since
+$\alpha$ comes from $H^c$. Lemma~\ref{lem:length} in the restricted
+category expresses the difference in terms of modules of codimension
+at least $c$ still missing $P$. The module assertion kills each of
+them. This proves injectivity.
+\end{proof}
+
+\section{Passage to regular homomorphisms}\label{sec:regular}
+
+The description of $J$ by matrices makes it possible to approximate a
+class and a relation on that class by finite data. There is a subtlety
+in returning to $R$. A map of regular local rings $A\to R$ from a
+smooth approximation may kill a nonzero element. For instance,
+evaluation at zero on $R[t]_{(\mm,t)}$ kills $t$, so an identity of
+stable classes over $K(t)$ may involve factors with poles at zero.
+We need a way to specialize the equality when just the two matrices
+being compared are defined at the point.
+
+\begin{lemma}[Specialization]\label{lem:spec}
+Let $L$ be regular local and $C$ an Azumaya $L$-algebra.
+If two invertible matrices over $C$ have equal stable classes over
+$\Frac L$, their classes over the residue field of $L$ are equal.
+\end{lemma}
+
+\begin{proof}
+First let $L$ be a discrete valuation ring with uniformizer $t$,
+fraction field $F$ and residue field $l$. By localization and
+d\'evissage \cite{Quillen}, the kernel of $K_1(C)\to K_1(C_F)$
+is the image of the finite-length category, whose $K_1$ is
+$K_1(C_l)$ by the filtration by powers of $t$. Every stable class
+over $C_l$ is represented by an automorphism of a finite free module.
+Lift its matrix to $C$. The lift is invertible by Nakayama's lemma
+and acts in both free terms of
+\[
+            0\longrightarrow C^a\xrightarrow{t} C^a
+                           \longrightarrow C_l^a\longrightarrow0 .
+\]
+Additivity for this sequence with automorphisms gives zero for the
+residue automorphism in coherent $G_1(C)$, which resolution identifies
+with $K_1(C)$. Thus the generic map on $K_1(C)$ is injective.
+Equality holds over $L$ and hence over $l$.
+
+In general take a regular system of parameters $t_1,\ldots,t_e$ of
+$L$. Put $L_j=L/(t_1,\ldots,t_j)$ and $F_j=\Frac L_j$. Each $L_j$
+is a regular local domain. For $j<e$ the localization of $L_j$ at
+$(t_{j+1})$ is a discrete valuation ring with fraction field $F_j$
+and residue field $F_{j+1}$. The matrices stay invertible at every
+step, so successive applications of the first case give equality
+over $F_e$.
+\end{proof}
+
+By general N\'eron desingularization \cite{Popescu,Stacks}, a regular
+map $B\to R$ is a filtered colimit of smooth $B$-algebras. Localize
+each at the preimage of $\mm$. All inverted elements already map to
+units in $R$, so the colimit remains $R$. The resulting rings $A$
+are essentially smooth local $B$-algebras over the closed point of
+$B$ and are regular local domains. The algebra $D$ descends to an
+Azumaya algebra $C$ at some stage. Indeed a basis, multiplication
+table, unit, algebra identities and inverse of the canonical map
+$C\otimes_A C^{\mathrm{op}}\to\End_A(C)$ constitute finite data.
+Reduced norm commutes with base change by its determinant description.
+
+Let $\xi$ represent a class in $J(R,D)$ as in
+Proposition~\ref{prop:obs}. Choose a matrix $M/h$ of size $l$ for
+$\xi$, with $M$ integral and $0\ne h\in R$. Descend its entries,
+$h$, a unit $u$ and its inverse, and the equation
+\begin{equation}\label{eq:desc}
+                      \Nrd(M)=u h^{ln}.
+\end{equation}
+Retain the same letters at a stage where the equation holds.
+The denominator is nonzero there since its final image is nonzero.
+The matrix is invertible over $C[1/h]$, as its norm is a unit there.
+Consequently it represents a class in $J(A,C)$.
+
+\begin{lemma}\label{lem:return}
+If this class vanishes in $J(A,C)$ at any such stage, the original
+class vanishes in $J(R,D)$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:obs} choose an integral invertible matrix over
+$C$ with the same stable class as $M/h$ over $\Frac A$. Put
+$\mathfrak a=\ker(A\to R)$. Both matrices are invertible over
+$C_{A_{\mathfrak a}}$ since $h\notin\mathfrak a$. Apply
+Lemma~\ref{lem:spec} over $A_{\mathfrak a}$. Equality over
+$\kappa(\mathfrak a)$ gives equality over $K$ by the inclusion
+$\Frac(A/\mathfrak a)\hookrightarrow K$. The integral matrix maps to
+an integral representative over $R$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:rel}]
+Surjectivity follows from Lemma~\ref{lem:serre} with $j=2$.
+For injectivity suppose the class just represented by $M/h$ dies at
+$P$. Its generic stable class agrees with that of a matrix $U$ over
+$D_P$ invertible there. After stabilization the equality in the
+abelianization of the general linear group has the form
+\[
+                (M/h) U^{-1}=\prod_{\nu=1}^{e}[X_\nu,Y_\nu]
+                         \quad\text{over } D_K ,
+\]
+with identity blocks understood. Record $U,U^{-1}$ with central
+denominators outside $P$, and $X_\nu,Y_\nu$ and their inverses with
+nonzero central denominators. Clear denominators in this identity
+and in all inverse identities. Descend these finitely many equalities
+along with \eqref{eq:desc} to a common local stage $A$.
+
+The generic denominators remain nonzero. Those used for $U,U^{-1}$
+avoid $\bb A$ because their images avoid $\bb R$. This implication
+holds even if the contraction of $\bb R$ is larger than $\bb A$.
+The stage class therefore dies at $\bb A$. By \eqref{eq:adj} for
+$c=2$ it vanishes in $J(A,C)$. Lemma~\ref{lem:return} proves the
+claim over $R$, completing Theorem~\ref{thm:rel}.
+\end{proof}
+
+\section{Projective vanishing with perfect coefficients}\label{sec:perfect}
+
+Let $R$ again be any regular local ring of dimension $d$. For a
+projective $R$-scheme $X$ write $f(X)=\dim X_k$, with $f(\varnothing)=-1$.
+Every closed point lies over $\mm$, and every point specializes to a
+closed point. If $X$ is integral with image $V(\qq)$, the dimension
+formula at any closed point $x$ gives
+\begin{equation}\label{eq:formula}
+ \dim\OO_{X,x}=\dim R/\qq+\trdeg_{\kappa(\qq)} k(X).
+\end{equation}
+Here $\kappa(x)/k$ is finite and $R/\qq$ is universally catenary.
+In particular the image dimension is bounded by the total dimension.
+
+For an image of dimension at most $b$ and a bounded coherent
+$D_X$-complex $N$, define
+\[
+      e_X(N)=\sum_j(-1)^j[\mathbb H^j(X,N)]\in H^{d-b}(R,D).
+\]
+The terms are finite and supported on the image. The long exact
+sequence gives additivity. We write $g_!$ for the alternating sum
+of higher direct images along a projective map $g$. Leray gives
+compatibility of Euler classes with composition. Flat base change
+follows, for example, by computing on a finite affine \v Cech cover.
+In what follows we always specify a support group containing the
+terms used to compute the Euler class.
+
+A $D_X$-bundle is a finite locally projective right $D_X$-module.
+A perfect complex is locally quasi-isomorphic to a bounded complex
+of such bundles. Its rank is the alternating sum of the underlying
+ranks. In particular rank zero on each component refers to this
+locally constant function, also on nonreduced schemes.
+
+\begin{theorem}[Projective vanishing]\label{thm:perfect}
+Let $0\le s\le d-2$ and let $Y$ be projective and locally a complete
+intersection over $R$. The following vanishings hold in
+$H^{d-s-1}(R,D)$.
+\begin{enumerate}
+\item If $\dim Y\le s$, then $e_Y(N)=0$ for every perfect
+$D_Y$-complex $N$.
+\item If $\dim Y\le s+1$, then $e_Y(N)=0$ for every perfect
+$D_Y$-complex of rank zero on each component.
+\end{enumerate}
+For regular $Y$ every bounded coherent complex is allowed, with the
+same rank condition in the second assertion.
+\end{theorem}
+
+The gain of one in the allowed support dimension permits a blowup
+construction. Its exceptional divisor will place a given class on
+a scheme of one larger dimension, with rank zero. To exploit that
+rank condition we first show how to express a difference of bundles
+by a zero scheme with smaller closed fibre. The order of these two
+operations in the induction is important.
+
+\subsection{Local complete intersections and global sections}
+
+In a projective embedding of $Y$ into a projective space over $R$,
+the local complete intersection condition says that the immersion
+is regular. In particular $Y$ is Cohen--Macaulay. On a connected
+component the conormal rank is constant, and subtraction from the
+ambient local dimension at closed points gives a constant local
+dimension there. Such a component is equidimensional by the dimension
+formula. A regular projective $Y$ satisfies the immersion condition.
+Indeed, for a regular local quotient of a regular local ring, lift
+a basis of the kernel on cotangent spaces to elements of the ideal.
+They are part of a parameter system, and the resulting regular
+quotient already has the desired dimension, leaving no further kernel.
+
+Every perfect class on these projective schemes is a difference of
+classes of $D_Y$-bundles. Serre generation gives surjections from
+sums of twists of $D_Y$ onto any coherent $D_Y$-module. Resolving
+successively gives a bounded-above bundle resolution of a bounded
+coherent complex. Perfectness allows truncation with a locally
+projective last syzygy, using a uniform bound on a finite open cover.
+On a regular scheme every coherent module is perfect by the stalkwise
+resolution argument of Lemma~\ref{lem:proj}.
+
+The section choice below separates the closed-fibre estimate from
+the estimate on total dimension. This permits singularities of the
+ambient scheme along a positive-dimensional locus.
+
+\begin{lemma}[Choosing a section]\label{lem:section}
+Let $X$ be an equidimensional projective Cohen--Macaulay $R$-scheme
+of dimension $a$, with local dimension $a$ at every closed point.
+Let $F$ be a vector bundle of rank $h$ on $X$, generated by $N$
+specified global sections. There is an $R$-linear combination with
+zero scheme $Z$ satisfying
+\begin{equation}\label{eq:cut}
+              \dim Z\le a-h,\qquad f(Z)\le f(X)-h ,
+\end{equation}
+where a negative bound requires emptiness. Its zero immersion is
+regular of codimension $h$ wherever nonempty. The same tuple of
+coefficients may be used for finitely many such generating lists of
+length $N$, with their respective bounds. When $k$ is finite, these
+assertions hold after a finite \'etale local base extension of each
+sufficiently large degree.
+\end{lemma}
+
+\begin{proof}
+Over $X$ the universal zero scheme in $X\times_R\AAf^N_R$ is the
+total space of the kernel of the evaluation surjection
+$\OO_X^N\to F$. This kernel is a vector bundle of rank $N-h$.
+Over the geometric closed fibre the incidence scheme thus has
+dimension $f(X)+N-h$. Projection to coefficient space gives a dense
+open on which the fibre dimension is at most $f(X)-h$, by the
+fibre dimension theorem on the dominant components and avoidance of
+the others. Intersect the finitely many dense opens.
+
+If $k$ is infinite, $k^N$ is dense even over $\overline k$. If $k$
+is finite, a nonempty principal open inside the intersection contains
+a tuple over every sufficiently large finite extension. Indeed a
+nonzero polynomial cannot vanish on a grid whose size in each
+coordinate exceeds its degree in that coordinate. An extension of
+degree $m$ lifts to a finite free local $R$-algebra $R_m$ by lifting
+a monic irreducible residue polynomial. The derivative is a unit
+because the closed fibre is a separable field, so $R_m/R$ is \'etale.
+We now work over the chosen local base. Local dimensions at closed
+points and the closed-fibre dimensions are unchanged by this
+extension.
+
+The total incidence scheme has dimension at most $a+N-h$ by the
+same kernel description. Specialize the $N$ coordinates successively
+to lifts of the chosen residues. At a given step consider every
+irreducible component of the preceding intersections whose generic
+point maps to a nonmaximal prime $\pp$ of the base. Avoid choosing
+a lift for which the next equation contains this component.
+At its generic point the coordinate is a fixed element of a field
+containing $R/\pp$, so there is at most one forbidden value modulo
+$\pp$.
+
+For simultaneous avoidance, take $b\in\mm$ outside all the finitely
+many such primes by prime avoidance. In each domain $R/\pp$ the
+positive powers of $b$ are nonzero and distinct, since its image
+is a nonunit. Adding a suitable power to an initial lift avoids
+every forbidden value without changing its residue. If there are
+no primes to avoid, any lift works. Each surviving component outside
+the closed fibre undergoes a proper cut at every step, giving the
+bound $a-h$. Components contained in the closed fibre already satisfy
+the stronger residue estimate.
+
+At a closed zero the quotient of the local ring by the $h$ equations
+has dimension at most $a-h$. The height theorem forces equality.
+Append lifts of parameters of the quotient to the $h$ equations.
+The resulting system of parameters is regular by Cohen--Macaulayness.
+Localizing at generalizations gives Koszul exactness everywhere.
+The conclusion is a regular immersion, with no smoothness requirement
+on $Z$.
+\end{proof}
+
+For finite $k$, pullback to $R_m$ followed by restriction of scalars
+multiplies any support class by $m$, since $R_m$ is free of that rank.
+Both functors preserve the required support bounds. Thus a class
+whose pullback vanishes for two consecutive sufficiently large
+degrees is zero integrally. The induction below is simultaneous
+over all regular local bases of dimension $d$, so this descent applies
+at each use of Lemma~\ref{lem:section}.
+
+\subsection{Two projective bundle computations}
+
+Use the convention that $\PP(V)$ parametrizes quotient lines of $V$.
+For a vector bundle $V$ of rank $r$ on $Y$, the projection
+$\pi:\PP(V)\to Y$ has relative dimension $r-1$ and satisfies
+\begin{equation}\label{eq:twists}
+ R\pi_*\OO(j)=
+ \begin{cases}
+  0 & 1-r\le j\le-1,\\
+  \OO & j=0,\\
+  V & j=1 .
+ \end{cases}
+\end{equation}
+The formulas remain valid with coefficients pulled back from the
+base. Locally the coordinate \v Cech complex splits by Laurent
+monomials. For each monomial the indexing subsets are the nonempty
+subsets containing every negative coordinate. For a nonempty proper
+set of negative coordinates the complex contracts by toggling one
+coordinate outside that set, with the alternating sign. An empty
+negative set contributes the polynomial part in degree zero.
+All coordinates can be negative only for $j\le-r$. This gives
+\eqref{eq:twists} over any coefficient ring, including the empty
+vanishing range for $r=1$.
+
+Fix $d,s$ and the target $H^{d-s-1}(R,D)$. Write $A_f$ and $B_f$
+for the first and second assertions of Theorem~\ref{thm:perfect}
+with closed fibre of dimension at most $f$, respectively.
+The empty closed fibre forces emptiness by properness. Starting at
+$f=-1$ we prove
+\[
+                     A_{f-1}\ \Longrightarrow\ B_f\
+                               \Longrightarrow\ A_f.
+\]
+
+\subsection{Simple quotients lower the fibre dimension}
+
+Assume $A_{f-1}$. On one connected component $Y'$ in $B_f$ write
+the rank-zero class as $[Q]-[P']$ for two bundles of common rank
+$nr$. The rank is divisible by $n$ by \'etale Morita equivalence.
+We may assume $r>0$ by adding a common free summand. Choose $l$ so
+large that $\hh_{D_{Y'}}(U,V)$ is globally generated for both pairs
+\[
+                       (U,V)=(P',Q(l)),\quad (Q,Q(l)).
+\]
+The use of two pairs allows the positive twist to cancel.
+
+Form $\pi:X\to Y'$ parametrizing right-module quotients of $V$ of
+ordinary rank $n$, with tautological quotient $L$. This is a closed
+subscheme of a Grassmannian, since the map from the universal kernel
+tensored with the algebra to the quotient must vanish. In an \'etale
+splitting frame we have
+\[
+ \begin{gathered}
+ D_{Y'}=\End(W_0),\qquad
+ U=U'\otimes W_0^\vee,\qquad V=V'\otimes W_0^\vee,\\
+ X=\PP(V'),\qquad L=\OO(1)\otimes\pi^*W_0^\vee .
+ \end{gathered}
+\]
+In particular $\pi$ is smooth of relative dimension $r-1$ and $X$ is
+locally a complete intersection over $R$. The chosen sections induce
+generators of the vector bundle
+$F=\hh_{D_X}(\pi^*U,L)$ of rank $r$. Indeed composition with a line
+quotient surjects on homomorphisms from the locally free $U'$.
+
+Apply Lemma~\ref{lem:section} to get a regular zero immersion
+$j:Z\hookrightarrow X$ with
+\[
+       \dim Z\le (s+1)+(r-1)-r=s,\qquad
+       f(Z)\le f+(r-1)-r=f-1 .
+\]
+In particular $Z$ is locally a complete intersection over $R$.
+We claim the following identity in coherent $G_0$ on $Y'$ with
+its $D_{Y'}$-action.
+\begin{equation}\label{eq:simple}
+                     (\pi j)_![L|_Z]=[V]-[U].
+\end{equation}
+Tensor the Koszul resolution by $L$. In the splitting frame its term
+of homological degree $i$ is
+\[
+         \pi^*(\textstyle\bigwedge^i U'\otimes W_0^\vee)
+                                      \otimes\OO(1-i).
+\]
+For $2\le i\le r$ all direct images vanish by \eqref{eq:twists}.
+In degrees zero and one the only direct images are the ordinary ones,
+identified with $V$ and $U$, respectively. The maps giving these
+identifications are induced by the universal quotient $\pi^*V\to L$
+and the canonical evaluation $\pi^*U\to F^\vee\otimes L$.
+Thus the identifications and vanishings descend by flat base change
+and faithful flatness at the sheaf level. No injectivity on a
+Grothendieck group after splitting is needed. The two signs give
+\eqref{eq:simple}.
+
+Apply $A_{f-1}$ to the left side of \eqref{eq:simple} for each pair
+and use composition of Euler classes. Subtraction cancels $e_{Y'}(Q(l))$
+and yields $e_{Y'}(Q)-e_{Y'}(P')=0$. The finite-field descent above
+applies to the two choices together. This proves $B_f$.
+
+\subsection{A cut of relative degree one on the exceptional divisor}
+
+Assume $B_f$, and let $Y$ be a connected source in $A_f$ of
+dimension $a\le s$, with a $D_Y$-bundle $M$. It suffices by additivity
+to treat such bundles. Embed $Y$ in $P'=\PP^N_R$ with ideal $I$.
+This is a regular immersion of codimension
+\[
+                         c=d+N-a\ge N+2.
+\]
+Let $b:\widetilde P\to P'$ be the blowup, $E$ its exceptional
+divisor, and $\rho:E\to Y$ the projection. Then
+\begin{equation}\label{eq:exception}
+      E=\PP_Y(I/I^2),\qquad \OO_{\widetilde P}(-E)|_E=\OO_E(1).
+\end{equation}
+
+We recall the local computation because the centre may be singular.
+For regular generators $u_1,\ldots,u_c$ of $I$, the first chart
+has equations $u_j-u_1 z_j$ for $2\le j\le c$. At points over the
+centre, putting $u_1$ first and reducing modulo it gives a regular
+sequence. Permutation in local rings puts $u_1$ last. Thus the
+chart ring defined by the displayed equations has no $u_1$-torsion,
+and inverting $u_1$ identifies it with the blowup chart inside the
+localization. Modulo $u_1$ we obtain the projective bundle chart,
+with transition functions as in \eqref{eq:exception}. The other
+charts have the same description. Off the centre the blowup is
+unchanged. Hence $\widetilde P$ is locally a complete intersection
+over $R$, as is $E$.
+
+For $m$ sufficiently large the line bundle
+\[
+       H=b^*\OO_{P'}(m)\otimes\OO_{\widetilde P}(-E)
+\]
+is very ample over $R$. Indeed generators of $I(m-1)$ give a closed
+embedding of the blowup into a product of projective spaces by the
+twisted Rees algebra. The Segre bundle pulls back to $H$.
+Increasing $m$ improves generation while keeping the degree on every
+exceptional projective space equal to one.
+
+Take $c-1$ sections of $H$, imposing the conditions of
+Lemma~\ref{lem:section} simultaneously on $\widetilde P$ and on $E$.
+Use $c-1$ independent blocks of coefficients for the direct sum of
+copies of $H$, with the identical blocks on restriction to $E$.
+Denote the two zero schemes by $Y'$ and $Z=Y'\cap E$. They are
+locally complete intersections over $R$ of dimensions $a+1$ and $a$
+when nonempty, since the ambient dimensions are $d+N$ and $d+N-1$.
+The cuts form a regular sequence on $E$. Permuting the equation of
+$E$ to the end of the joint regular sequence makes $Z$ Cartier on
+$Y'$. The closed fibre of the blowup off $E$ has dimension at most
+$N$, and $f(E)=f(Y)+c-1$. Consequently
+\[
+ f(Y')\le\max\{N,f(Y)+c-1\}-(c-1)\le f ,
+\]
+where the inequality is interpreted as an emptiness assertion if
+the bound is negative.
+
+For the closed immersion $j:Z\hookrightarrow Y'$, the sheaf
+$j_*((\rho^*M)|_Z)$ is perfect over $D_{Y'}$. Locally it is a
+summand of a free module over the algebra modulo one central
+nonzerodivisor, so has projective dimension at most one. As $Z$
+misses the generic points of $Y'$, this class has rank zero on each
+component. Assertion $B_f$ gives
+$e_Z((\rho^*M)|_Z)=0$.
+
+It remains to recover $M$ with multiplicity one. On $E$, tensor the
+Koszul resolution of $Z$ by $\rho^*M$. For $1\le j\le c-1$ the terms
+of degree $j$ are sums of
+\[
+          \rho^*(M\otimes\OO_Y(-mj))\otimes\OO_E(-j).
+\]
+All their direct images vanish by \eqref{eq:twists} for rank $c$.
+The term of degree zero pushes to $M$. A higher relative degree
+could cross the first nonvanishing negative twist $-c$. With the
+chosen degree we obtain
+\[
+                  e_Y(M)=e_Z((\rho^*M)|_Z)=0 .
+\]
+This last computation uses only $E$ and its closed subscheme, whose
+images lie in the image of $Y$. No Euler class of the ambient blowup
+is required in the support group. Descent over finite residue fields
+as above finishes $A_f$ and the proof of Theorem~\ref{thm:perfect}.
+\hfill$\square$
+
+\section{Resolution of small supports}\label{sec:small}
+
+\begin{proposition}\label{prop:small}
+Let $R$ be excellent regular local of dimension $d$. For every
+$c\ge2$ with $d-c\le3$, one has $E^c(R,D)=0$. In particular all
+adjacent images vanish if $d\le5$.
+\end{proposition}
+
+\begin{proof}
+There is nothing to prove for $c>d$. Fix $s=d-c$ and a prime $\qq$
+with $a=\dim R/\qq\le s$. The integral excellent local scheme
+$\Spec(R/\qq)$ has a regular integral projective birational model $Y$.
+For $a=0$ take the identity. For $a=1$ normalization is finite by
+excellence and regular by normality. For $a=2$ use Lipman's resolution
+by normalized blowups \cite{Lipman,Stacks}, which are projective here
+since normalization is finite. For $a=3$ use Cossart--Piltant
+\cite[Theorem~1.1]{CP}. The scheme is reduced, separated and
+quasi-excellent. The theorem permits projectivity over the members
+of a specified finite affine cover. Here the scheme itself is affine.
+Take the component dominating the quotient, which is open and closed
+in the regular source. Formula~\eqref{eq:formula} gives $\dim Y=a$.
+
+Pull $L_{\qq}$ back to $Y$ and divide by the kernel of restriction
+to its generic fibre. The resulting coherent $D_Y$-module $M$ is
+perfect by regularity. Compute $e_Y(M)$ first in $H^{d-a}(R,D)$.
+At $\qq$ the generic fibre is the unchanged point with field
+$\kappa(\qq)$, so the only cohomology there is one simple module
+in degree zero. At every other prime of height $d-a$ the class
+vanishes. By Lemma~\ref{lem:length},
+\[
+                   [L_{\qq}]-e_Y(M)\in\im(H^{d-a+1}\to H^{d-a}).
+\]
+Theorem~\ref{thm:perfect} kills the Euler class in $H^{c-1}$.
+Induction on $a$, beginning with the empty support, kills the
+difference there too. The lattice classes generate by successive
+applications of Lemma~\ref{lem:length}. Finally $E^1=0$ in all
+dimensions by the injection on $K_0$ in
+Proposition~\ref{prop:obs}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+When $R_P$ is excellent, its dimension is $\dim B\le5$ by
+\eqref{eq:dim}. Proposition~\ref{prop:small} gives $J(R_P,D_P)=0$,
+so Theorem~\ref{thm:rel} and \eqref{eq:joint} prove \eqref{eq:main}.
+If the map is essentially smooth, \eqref{eq:adj} also proves
+vanishing of every $E^c(R,D)$. This case applies in particular
+when $B$ is excellent and the map essentially smooth, since
+excellence is preserved by finite type extension and localization.
+
+Now let $B$ be excellent and the map merely regular. For any class
+of $J(R,D)$ descend its matrix and norm equation \eqref{eq:desc}
+to a local essentially smooth stage $A$ as in
+Section~\ref{sec:regular}. The case just proved gives $J(A,C)=0$.
+Lemma~\ref{lem:return} gives vanishing over $R$. This argument
+requires no excellence assertion for $R$ or $R_P$.
+\end{proof}
+
+\begin{remark}
+In the essentially smooth case with $\dim B\le5$ the localized
+support dimensions for $J$ are at most $\dim B-2\le3$. In the
+general excellent-base case the same inequality holds at each
+smooth stage. Resolution is used only in Proposition~\ref{prop:small}.
+Neither the localization theorem nor the projective vanishing
+requires it.
+\end{remark}
+
+\section{Ramified rings in arbitrary dimension}\label{sec:families}
+
+We give two ways to recognize a suitable base from a parameter
+equation. Throughout this section $R$ has mixed characteristic
+$(0,p)$ and $x_1,\ldots,x_d$ is a regular system of parameters.
+We make no excellence assumption on $R$.
+
+\subsection{A polynomial in at most five parameters}
+
+\begin{corollary}\label{cor:short}
+Suppose that for $b\le5$ one has
+\[
+ p=F(x_1,\ldots,x_b),\qquad
+ F\in (X_1,\ldots,X_b)^2\ZZ_{(p)}[X_1,\ldots,X_b].
+\]
+Then \eqref{eq:main} holds for every Azumaya $R$-algebra.
+\end{corollary}
+
+\begin{proof}
+Consider the natural map
+\[
+ B=\bigl(\ZZ_{(p)}[X_1,\ldots,X_b]/(p-F)\bigr)_{(X_1,\ldots,X_b)}
+                       \longrightarrow R .
+\]
+The linear term $p$ of the relation makes $B$ excellent regular
+local of dimension $b$. We show the map is regular. By the Cohen
+structure theorem \cite{Cohen} choose a coefficient discrete
+valuation ring $C$ in $\widehat R$ with uniformizer $p$ and residue
+field $k$. Completeness and the choice of parameters give a
+surjection $C[[X_1,\ldots,X_d]]\to\widehat R$ sending $X_i$ to
+$x_i$. Its kernel is $(p-F)$. Indeed $p-F$ is a parameter in the
+source and the quotient is a regular local domain of dimension $d$,
+so a further nonzero kernel would lower the dimension.
+
+The coefficient map $\ZZ_{(p)}\to C$ is flat and its field fibres
+are geometrically regular over the perfect fields $\FF_p$ and $\QQ$.
+By polynomial extension, localization and completion of an excellent
+local ring, the map
+\[
+ \ZZ_{(p)}[X_1,\ldots,X_b]_{(p,X_1,\ldots,X_b)}
+                  \longrightarrow C[[X_1,\ldots,X_d]]
+\]
+is regular. Base change by the equation gives regularity of
+$B\to\widehat R$. Faithful flatness of $R\to\widehat R$ descends this
+to $B\to R$. For the fibres use descent of regularity after each
+finite extension of the residue field in question \cite{EGA,Matsumura}.
+Theorem~\ref{thm:main} applies.
+\end{proof}
+
+For any excellent regular local $B$ of dimension at most five the
+conclusions also hold over $B[[T_1,\ldots,T_e]]$ for arbitrary $e$.
+The corresponding map is regular by polynomial localization at
+$(\bb,T_1,\ldots,T_e)$ followed by completion in the
+\emph{variable ideal} $(T_1,\ldots,T_e)$. This distinction matters
+when $B$ itself is incomplete.
+
+\subsection{A unit times a monomial}
+
+A unit multiplying the equation may involve all the parameters.
+The following change of variables puts its residue in a coefficient
+field after adjoining one indeterminate.
+
+\begin{corollary}\label{cor:unit}
+Suppose
+\[
+              p=u\prod_{i=1}^r x_i^{a_i},\qquad
+              u\in R^\times,\quad a_i\ge1,\quad r\le5 .
+\]
+If some $a_i$ is prime to $p$, then \eqref{eq:main} holds for every
+Azumaya $R$-algebra.
+\end{corollary}
+
+The coprimality concerns an exponent of the monomial. There is no
+restriction on the Azumaya index. For $u=1$ and total degree at least
+two, Corollary~\ref{cor:short} already covers all exponents.
+
+\begin{proof}
+Reorder so that $p\nmid a_1$. Put $R(t)=R[t]_{\mm R[t]}$ and set
+\[
+       y_1=t x_1,\qquad y_i=x_i\ (2\le i\le r),\qquad v=u t^{-a_1}.
+\]
+Sending $V$ to $v$ and $Y_i$ to $y_i$ defines a local map
+\begin{equation}\label{eq:mon}
+ B=\left(\ZZ_{(p)}[V,V^{-1},Y_1,\ldots,Y_r]\big/
+        \Big(p-V\prod_{i=1}^r Y_i^{a_i}\Big)\right)_{(Y_1,\ldots,Y_r)}
+         \longrightarrow R(t).
+\end{equation}
+Indeed $\overline u t^{-a_1}$ is transcendental over $\FF_p$.
+The polynomial local ring before quotient has parameters $p,Y_1,
+\ldots,Y_r$, and the relation is part of a system of parameters,
+also in total degree one. Thus $B$ is excellent regular local of
+dimension $r$.
+
+Use the coefficient ring $C$ as above and lift $u$ to a unit $U$
+in $C[[X_1,\ldots,X_d]]$. The same dimension argument gives
+\[
+       \widehat R=C[[X_1,\ldots,X_d]]/
+                                  (p-U\textstyle\prod_i X_i^{a_i}).
+\]
+Write $X_{>r}$ for $X_{r+1},\ldots,X_d$ and $Y$ for the tuple of
+$Y_i$. Before imposing the relation consider the map $A\to L$ with
+\[
+ \begin{split}
+   A&=C[V,V^{-1},Y_1,\ldots,Y_r,X_{>r}]_{(p,Y,X_{>r})},\\
+   L&=C[[X_1,\ldots,X_d]][t]_{(p,X_1,\ldots,X_d)},\\
+   V&\longmapsto U t^{-a_1},\qquad
+   Y_1\longmapsto tX_1,\qquad Y_i\longmapsto X_i\quad(2\le i\le r),
+ \end{split}
+\]
+fixing $X_{>r}$. The parameters of $A$ map to a regular system of
+parameters of $L$, since $t$ is a unit. The residue extension
+$k(V)\to k(t)$ is finite separable by $p\nmid a_1$.
+
+It follows that $\widehat A\to\widehat L$ is finite \'etale.
+For finiteness lift a residue basis. Successive approximation in
+powers of the maximal ideal expresses each element of $\widehat L$
+as a linear combination of these lifts over $\widehat A$, since the
+extended ideal is the full maximal ideal. The parameters form a
+regular sequence on the target, so the finite module is free by
+the Auslander--Buchsbaum formula. The separable closed fibre gives
+zero relative differentials by Nakayama's lemma. Excellence of $A$
+and faithful flatness of $L\to\widehat L$ now give regularity of
+$A\to L$.
+
+The map from the polynomial local ring defining $B$ before quotient
+to $A$ is regular by the coefficient argument in
+Corollary~\ref{cor:short}. Base change by the relation in
+\eqref{eq:mon} proves regularity of
+$B\to\widehat R[t]_{\widehat{\mm}\widehat R[t]}$.
+The latter target is faithfully flat over $R(t)$, so
+\eqref{eq:mon} is regular. Theorem~\ref{thm:main} gives vanishing
+of $J$ over $R(t)$.
+
+Finally, we show that $J(R,D)\to J(R(t),D_{R(t)})$ is injective.
+By Proposition~\ref{prop:obs}, if a stable class over $K$ becomes
+integral over $R(t)$, choose an integral matrix and inverse there.
+Record their stable equality to the original class over $K(t)$ by
+a product of commutators, including all inverse matrices. The
+integral denominators reduce to nonzero polynomials over $k$.
+The generic denominators are nonzero polynomials over $K$. For
+infinite $k$ specialize $t$ to an element of $R$ avoiding all
+residue roots of the former and all roots in $K$ of the latter.
+This gives an integral lift of the original class.
+
+For finite $k$ make the same choice over the finite \'etale local
+extensions $R_m$ of Lemma~\ref{lem:section}, for every sufficiently
+large $m$. The number of excluded values is bounded by the sum of
+the degrees, independently of $m$. Each $R_m$ is a regular local
+domain and $R_m\otimes_R K$ is its fraction field. Restriction of
+scalars on $K_1$ preserves integral classes and, after extension
+of the original class, returns $m$ times that class in a free basis.
+Thus two consecutive multiples of the original class are integral,
+which proves the desired injectivity.
+\end{proof}
+
+\subsection{An index drop in residue characteristic three}\label{sec:example}
+
+Take
+\[
+ B=(\ZZ_{(3)}[a,b]/(3-ab))_{(a,b)},\qquad
+ R=B[x,y,z,w]_{(a,b,x,y,z,w)} .
+\]
+The total dimension is six and $3=ab\in\mm^2$.
+Consider the cyclic \'etale cubic
+\[
+ E=\ZZ_{(3)}[T]/(T^3+T^2-2T-1),\qquad \sigma(T)=T^2-2 .
+\]
+The polynomial has discriminant $49$ and no root modulo $3$.
+Substitution gives an automorphism of order three permuting the
+three distinct conjugates on the geometric closed fibre.
+The cyclic torsor identity follows over $\ZZ_{(3)}$ by the
+equal-rank isomorphism test on that fibre. With $E_R=E\otimes_{\ZZ_{(3)}}R$,
+take the cyclic algebra
+\[
+                         D=(E_R/R,\sigma,1+xw-yz).
+\]
+The parameter is a unit, so $D$ is Azumaya of degree three.
+
+Eliminating $b$ identifies $K$ with $\QQ(a,x,y,z,w)$. The valuation
+at the linear polynomial $w-(yz-1)/x$ has residue field
+$\QQ(a,x,y,z)$. The constant cubic stays a field there, hence the
+valuation is unramified and inert in the cubic extension. The
+valuation of every nonzero field norm is divisible by three, whereas
+$1+xw-yz$ has valuation one. The cyclic norm criterion \cite{GS}
+gives $\ind D_K=3$. This valuation is used on the fraction field
+and need not be centred on $\Spec R$.
+
+Consider the ideal
+\begin{equation}\label{eq:cubic}
+                \qq=(xz-y^2,\ xw-yz,\ yw-z^2).
+\end{equation}
+Before localization use the parametrization
+\[
+                 (x,y,z,w)=(s^3,s^2t,st^2,t^3).
+\]
+The three relations reduce monomials to the span of $1,y,z$ over
+$B[x,w]$ by strictly decreasing the sum of the $y,z$ exponents.
+The three remainders have distinct $t$-exponents modulo three, so
+are independent over $B[s^3,t^3]$. This proves that the quotient is
+a domain, free of rank three over $B[x,w]$. There is only one prime
+over the closed origin since $y,z$ become nilpotent there. Integrality
+therefore gives $\dim R/\qq=4$ and $\htp\qq=2$. The cyclic parameter
+becomes one on the quotient, so $i_{\qq}=1$.
+
+In fact the Brauer class of $D$ does not come from $B$. The retraction
+setting $x=y=z=w=0$ splits the algebra. A class pulled back from $B$
+would therefore already be zero on $B$, contradicting the generic
+index computation. This is a varying class for which the arithmetic
+condition in \cite[Theorem~1.2]{WP} fails. Theorem~\ref{thm:main}
+applies to every Azumaya algebra on this ring and continues to apply
+after adjoining arbitrarily many smooth parameters.
+
+\section{The boundary in dimension six}\label{sec:boundary}
+
+\subsection{A ring without a small regular base}
+
+The dimension bound on the base is a genuine restriction on the
+presentation. Change just the equation for $3$ in the preceding
+example and set
+\[
+ R_*=\left(\ZZ_{(3)}[a,b,x,y,z,w]/(3-ab-xw+yz)\right)_{(a,b,x,y,z,w)}.
+\]
+
+\begin{proposition}\label{prop:rank}
+The ring $R_*$ is excellent regular local of dimension six. It admits
+no flat local map from a regular local ring of dimension at most five
+with regular closed fibre.
+\end{proposition}
+
+\begin{proof}
+The defining equation has linear term $3$ in the ambient polynomial
+local ring, so the six variables form a regular system of parameters
+in the quotient. The initial form of $3$ in its associated graded
+ring is
+\[
+                              Q=ab+xw-yz .
+\]
+The polar pairing $Q(v+w')-Q(v)-Q(w')$ has three nonsingular
+two-by-two blocks over $\FF_3$, hence rank six.
+
+Suppose $(B,\bb)\to R_*$ were as stated and put $b_0=\dim B$.
+The residue characteristic of $B$ is three. Flatness makes a regular
+system of parameters of $B$ a regular sequence in $R_*$. Together
+with lifts of parameters of the regular closed fibre of dimension
+$6-b_0$, these elements generate the maximal ideal. Thus their
+linear classes form a basis, and the base classes are independent.
+In particular $3\in\bb^2$, since a nonzero linear term would survive
+in $R_*$. Its quadratic part in $R_*$ must then be a quadratic in
+the $b_0$ linear classes from $B$. The polar rank would be at most
+$b_0\le5$, a contradiction.
+\end{proof}
+
+The same cubic and parameter as in Section~\ref{sec:example} define an
+Azumaya algebra over $R_*$. Eliminating $b$ gives the same fraction
+field, and the inert valuation again gives generic index three.
+Imposing \eqref{eq:cubic} restores $3=ab$, so the quotient is the
+same four-dimensional domain and the index again drops to one.
+This excludes the small-base presentation and the quoted arithmetic
+index condition. It gives no nonzero class in $J$.
+
+In fact this particular quotient has a regular projective birational
+model. Blow up $(x,y,z,w)$ on the quotient. The two extreme charts
+have parametrizations
+\[
+ (x,y,z,w)=(x,xs,xs^2,xs^3),\qquad
+ (x,y,z,w)=(wr^3,wr^2,wr,w).
+\]
+They are polynomial charts over the regular base with $3=ab$, up to
+localization, by the monomial description of the quotient. If both
+extreme homogeneous coordinates vanished, the quadratic relations
+would force the middle coordinates to vanish as well. Thus the charts
+cover. The remaining problem is to control all height-two primes.
+
+\subsection{A sufficient criterion on four-dimensional supports}
+
+Let $R$ be an arbitrary excellent regular local ring of dimension six.
+Proposition~\ref{prop:small} gives $E^3=0$. Thus supports of dimension
+at most three already die in $H^2$ on passage from $H^3$. By
+Lemma~\ref{lem:length}, $J$ is generated by the images $z_{\qq}$ of
+the simple lattices at height-two primes.
+
+\begin{proposition}\label{prop:four}
+For each such $\qq$ put $F=\kappa(\qq)$ and $i_F=\ind D_F$.
+Suppose there are integral projective dominant generically finite
+models $Y_j\to\Spec(R/\qq)$ which are locally complete intersections
+over $R$. Write $L_j=k(Y_j)$. Suppose each carries a perfect right
+$D_{Y_j}$-class of signed generic multiplicity $b_j$ in simple
+$D_{L_j}$-modules. If for each $\qq$
+\begin{equation}\label{eq:gcd}
+ \gcd\left(\frac{i_0}{i_F},\
+    \left\{ b_j\frac{[L_j:F]\,\ind D_{L_j}}{i_F}\right\}_{j}\right)=1 ,
+\end{equation}
+then $J(R,D)=0$.
+\end{proposition}
+
+\begin{proof}
+For the scalar algebra $R$ the sequence \eqref{eq:joint} gives
+$J(R,R)=0$ because determinant identifies $K_1(K)$ with $K^\times$
+and every unit of $R$ is its own norm. Thus $[R/\qq]=0$ in the
+Grothendieck group of finite $R$-modules torsion over $R$.
+Tensor this relation over $R$ with the projective of rank $ni_0$
+from Lemma~\ref{lem:proj}. Its fibre has simple multiplicity $i_0/i_F$.
+Discarding smaller supports yields $(i_0/i_F)z_{\qq}=0$.
+
+Each model has dimension four by \eqref{eq:formula}, so
+Theorem~\ref{thm:perfect} with $s=4$ kills its Euler class in $H^1$.
+At $\qq$ its generic fibre is $\Spec L_j$. Restriction of scalars
+gives signed ordinary dimension $b_j[L_j:F]n\ind D_{L_j}$ over $F$,
+including any inseparable degree. Dividing by $ni_F$ gives the
+remaining integral multiplicities in \eqref{eq:gcd}. Again all
+smaller supports disappear. B\'ezout's identity kills $z_{\qq}$
+for every $\qq$.
+\end{proof}
+
+On a regular model a coherent lattice in a generic simple module is
+perfect. On a singular complete intersection even a full lattice may
+have infinite projective dimension. For example the maximal ideal of
+$k[t^2,t^3]_{(t^2,t^3)}$ is a rank-one lattice of depth one requiring
+two generators. Finite projective dimension would force it to be free
+by the Auslander--Buchsbaum formula.
+
+There is also a numerical difficulty. If $i_0=3$, $i_F=1$ and all
+available model degrees are positive powers of three, each altered
+index is one and every displayed annihilator is divisible by three.
+The same relations hold for a generator of $\ZZ/3$. Thus these
+multiplicities alone cannot give vanishing. The general question in
+ramified dimension six, and in higher dimensions without an appropriate
+regular presentation, remains unresolved by this argument.
+
+\subsection{Why the Cartier condition matters}
+
+A possible extension of Section~\ref{sec:smooth} would replace the
+smooth curve by a nodal curve. In the local comparison $xy=st$ at
+the origin, the diagonal ideal $(x-s,y-t)$ has height one and two
+independent cotangent classes. The single equation $x-s$ leaves
+$s(y-t)=0$, introducing the component $(x,s)$. Even when that
+component is easy to describe on an open set, its closure can
+invalidate the Cartier argument.
+
+For example, semilocalize $k[x,s,y,z]/(xy-sz(z-1))$ at
+\[
+                   o_0=(x,s,y,z),\qquad o_1=(x,s,y,z-1).
+\]
+Setting $g=x-(z-1)s$ equal to zero gives $s(z-1)(y-z)=0$.
+On $z\ne1$ its zero scheme is the union of
+$W=V(g,y-z)$ and $E'=V(x,s)$. The graph $W$ is closed in the
+semilocal scheme and misses $o_1$, but the closure of $E'$ contains
+both points. At $o_1$ the ideal $(x,s)$ has height one and two
+independent linear generators. Hence the closure of this union is
+not Cartier there. The full divisor of $g$ has the extra component
+$V(x,z-1)$. This illustrates exactly where the gluing in
+Lemma~\ref{lem:finite} would require control of additional components.
+
+\section{Central quotients and a reductive family}\label{sec:groups}
+
+Only the reduced norm conclusion is needed in this section.
+We return to an arbitrary regular local ring $R$ and put $i=\ind D_K$.
+
+\begin{corollary}\label{cor:groups}
+Assume $U_D=1$, in particular under the hypotheses of
+Theorem~\ref{thm:main}. Let $t\ge1$ satisfy
+\begin{equation}\label{eq:primary}
+ \text{for every prime }\ell\mid i,\qquad
+          v_\ell(t)=0\quad\text{or}\quad v_\ell(t)\ge v_\ell(i).
+\end{equation}
+The Grothendieck--Serre kernel is trivial for the reductive group
+\[
+   G_t=\{(a,z)\in\GL_1(D)\times\GG_m\mid \Nrd(a)=z^t\}.
+\]
+If $t\mid n$, the same holds for $\SL_1(D)/\mu_{n/t}$.
+In particular every such central quotient is covered for square-free
+generic index, including nonsmooth central kernels. The conclusions
+hold for finite products of these reductive groups.
+\end{corollary}
+
+\begin{proof}
+Use additive notation for
+\[
+ H=R^\times/\Nrd(D^\times),\qquad H_K=K^\times/\Nrd(D_K^\times).
+\]
+The assumption identifies $H$ with a subgroup of $H_K$.
+Both have exponent dividing $i$. Indeed, on the projective of
+rank $ni$ of Lemma~\ref{lem:proj} let a unit $u$ act by scalars and
+extend by the identity on a complement in a free module. In a matrix
+frame this automorphism has reduced norm $u^i$. By
+Lemma~\ref{lem:proj} this is the norm of a unit of $D$. Over $K$
+the same argument uses the simple module itself.
+
+On every primary summand of the two groups, multiplication by $t$
+is either an automorphism or zero by \eqref{eq:primary}. Hence
+\begin{equation}\label{eq:int}
+                H\cap tH_K=tH,\qquad H/tH\hookrightarrow H_K/tH_K .
+\end{equation}
+The map $(a,z)\mapsto\Nrd(a)z^{-t}$ to $\GG_m$ is fppf surjective.
+Both factors of its source have trivial torsors over the local ring,
+so $\tors(R,G_t)$ identifies with $H/tH$. The field calculation is
+identical, proving the first assertion. After splitting the algebra,
+projection to $z$ is the pullback of determinant along $z\mapsto z^t$.
+It is smooth with kernel $\SL_n$, including when the residue
+characteristic divides $t$. This extension of a torus by $\SL_n$ has
+connected reductive geometric fibres, proving reductivity.
+
+For use with central quotients we give the projective linear argument.
+A generically trivial $\PGL_1(D)$-torsor corresponds by descent to
+an algebra $D'$ locally isomorphic to $D$ with $D'_K\simeq D_K$.
+Then $D'^{\mathrm{op}}\otimes_R D$ is generically split of degree
+$n^2$. Lemma~\ref{lem:proj} gives a projective right module of rank
+$n^2$ over this algebra. As a left $D'$, right $D$ bimodule it is
+projective over $D$ by separability, hence isomorphic to $D$ as
+a right module by rank. Its left action identifies $D'$ with
+$\End_D(D)\simeq D$. Indeed, on the closed fibre the unital map
+from a simple algebra of the same dimension is an isomorphism, and
+Nakayama's lemma applies. This proves triviality of the projective
+linear torsor.
+
+Write $m=n/t$. The central fppf sequence
+\[
+  1\longrightarrow\mu_t\longrightarrow\SL_1(D)/\mu_m
+                \longrightarrow\PGL_1(D)\longrightarrow1
+\]
+uses the identification $\mu_n/\mu_m\simeq\mu_t$ by $z\mapsto z^m$.
+A generically trivial torsor in the middle comes from
+$\tors(R,\mu_t)=R^\times/R^{\times t}$ by the preceding paragraph.
+Every projective unit lifts to $a\in D^\times$ since $\Pic R=0$.
+A scalar correcting its norm satisfies $z^n=\Nrd(a)^{-1}$, so
+$z^m$ gives the Kummer fibre of the inverse norm. The connecting
+image is precisely the subgroup of reduced norms modulo $t$th powers.
+The calculation is unchanged over $K$. Thus the original Kummer
+class maps to zero in $H_K/tH_K$ and hence in $H/tH$ by
+\eqref{eq:int}. Exactness gives triviality of the torsor. Working
+fppf permits $m$ or $t$ to be divisible by the residue characteristic.
+
+For finite products the result follows by projection to the factors.
+More generally, for a product as fppf sheaves, a given torsor maps
+isomorphically to the product of its induced factor torsors. This
+can be checked on a cover trivializing the given torsor. If it is
+generically trivial, the factor torsors all have sections, hence so
+does the product. This last assertion concerns sheaves, since an
+infinite product need not be of finite type.
+\end{proof}
+
+For comparison, in mixed characteristic $(0,p)$, Wu and Peng
+\cite[Theorem~1]{WPinner} treat $\SL_1(D)/\mu_{n/t}$ when
+$p\nmid\gcd(t,i)$ or $\dim R\le2$. For $\dim R\ge3$ they also treat all central
+quotients over Henselian regular local rings and, assuming $U_D=1$,
+the case $\gcd(n/t,t)=1$ without Henselianity
+\cite[Theorem~C and Section~6]{WPhensel}.
+Since $i\mid n$, the latter coprimality implies \eqref{eq:primary}.
+Corollary~\ref{cor:groups} uses just the valuations in $i$ and allows
+$p\mid\gcd(t,i)$ once $U_D$ vanishes and \eqref{eq:primary} holds.
+
+The intersection identity \eqref{eq:int} needs more than subgroup
+inclusion. For $H=2\ZZ/4\ZZ\subset H_K=\ZZ/4\ZZ$ and $t=2$, the
+intersection is $H$ while $tH=0$. Condition~\eqref{eq:primary}
+precludes this phenomenon. Theorem~\ref{thm:main} itself has no
+such condition.
+
+\section*{Finite calculations}
+\addcontentsline{toc}{section}{Finite calculations}
+The accompanying program checks the triangular substitution on
+$20\,511$ polynomials over finite fields and tests multiplication
+by a graph equation in $120$ finite degree ranges. It checks the
+integral \v Cech homotopy on $9\,824$ basis vectors, the limiting
+negative twists in \eqref{eq:twists}, and evaluation on $1\,211$
+quotient lines. Further tests concern the cyclic norm, monomial
+reduction in \eqref{eq:cubic}, the polar rank in
+Proposition~\ref{prop:rank}, the two nodal equations and the
+intersection in \eqref{eq:int} for finite cyclic groups.
+These are finite checks of the calculations. The geometric existence
+statements, support arguments and theorems are proved independently
+of the program.
+
+\section*{Author contributions and use of AI}
+\addcontentsline{toc}{section}{Author contributions and use of AI}
+\begingroup
+\hyphenpenalty=10000
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par\endgroup
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2.5pt plus 1pt minus 1pt}
+\bibitem{Cohen}
+I.~S. Cohen,
+\href{https://doi.org/10.1090/S0002-9947-1946-0016094-3}{On the structure and ideal theory of complete local rings},
+\emph{Trans. Amer. Math. Soc.} \textbf{59} (1946), no.~1, 54--106.
+
+\bibitem{CP}
+V.~Cossart and O.~Piltant,
+\href{https://doi.org/10.1016/j.jalgebra.2019.02.017}{Resolution of singularities of arithmetical threefolds},
+\emph{J. Algebra} \textbf{529} (2019), 268--535.
+
+\bibitem{FP}
+R.~Fedorov and I.~Panin,
+\href{https://doi.org/10.1007/s10240-015-0075-z}{A proof of the Grothendieck--Serre conjecture on principal bundles over regular local rings containing infinite fields},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{122} (2015), 169--193.
+
+\bibitem{GS}
+P.~Gille and T.~Szamuely,
+\href{https://doi.org/10.1017/9781316661277}{\emph{Central Simple Algebras and Galois Cohomology}},
+second ed., Cambridge Studies in Advanced Mathematics, vol.~165,
+Cambridge University Press, Cambridge, 2017.
+
+\bibitem{GL}
+H.~Gillet and M.~Levine,
+\href{https://doi.org/10.1016/0022-4049(87)90043-0}{The relative form of Gersten's conjecture over a discrete valuation ring: the smooth case},
+\emph{J. Pure Appl. Algebra} \textbf{46} (1987), no.~1, 59--71.
+
+\bibitem{EGA}
+A.~Grothendieck, with the collaboration of J.~Dieudonn\'e,
+\emph{\'El\'ements de g\'eom\'etrie alg\'ebrique. IV. \'Etude locale des
+sch\'emas et des morphismes de sch\'emas},
+Publ. Math. Inst. Hautes \'Etudes Sci.
+\href{https://www.numdam.org/item/PMIHES_1964__20__5_0/}{\textbf{20}} (1964),
+\href{https://www.numdam.org/item/PMIHES_1965__24__5_0/}{\textbf{24}} (1965),
+\href{https://www.numdam.org/item/PMIHES_1966__28__5_0/}{\textbf{28}} (1966),
+\href{https://www.numdam.org/item/PMIHES_1967__32__5_0/}{\textbf{32}} (1967).
+
+\bibitem{KO}
+M.-A. Knus and M.~Ojanguren,
+\href{https://doi.org/10.1007/BFb0057799}{\emph{Th\'eorie de la descente et alg\`ebres d'Azumaya}},
+Lecture Notes in Mathematics, vol.~389, Springer, Berlin, 1974.
+
+\bibitem{Lipman}
+J.~Lipman,
+\href{https://doi.org/10.2307/1971141}{Desingularization of two-dimensional schemes},
+\emph{Ann. of Math.} (2) \textbf{107} (1978), no.~2, 151--207.
+
+\bibitem{Liu}
+F.~Liu,
+\href{https://doi.org/10.48550/arXiv.2609.20015}{The unramified Grothendieck--Serre conjecture},
+preprint, \href{https://arxiv.org/abs/2609.20015}{arXiv:2609.20015}, 2026.
+
+\bibitem{Matsumura}
+H.~Matsumura,
+\href{https://doi.org/10.1017/CBO9781139171762}{\emph{Commutative Ring Theory}},
+translated by M.~Reid, Cambridge Studies in Advanced Mathematics,
+vol.~8, Cambridge University Press, Cambridge, 1986.
+
+\bibitem{Panin}
+I.~Panin,
+\href{https://doi.org/10.1070/IM8982}{Proof of the Grothendieck--Serre conjecture on principal bundles over regular local rings containing a field},
+\emph{Izv. Math.} \textbf{84} (2020), no.~4, 780--795.
+
+\bibitem{PaninD}
+I.~A. Panin,
+\href{https://doi.org/10.4213/im9661e}{On Grothendieck--Serre conjecture in mixed characteristic for $\SL_{1,D}$},
+\emph{Izv. Math.} \textbf{89} (2025), no.~2, 319--327.
+
+\bibitem{PS}
+I.~A. Panin and A.~A. Suslin, On a Grothendieck conjecture for
+Azumaya algebras, \emph{St. Petersburg Math. J.} \textbf{9}
+(1998), no.~4, 851--858.
+
+\bibitem{Popescu}
+D.~Popescu,
+\href{https://doi.org/10.1017/S0027763000000246}{General N\'eron desingularization},
+\emph{Nagoya Math. J.} \textbf{100} (1985), 97--126, and
+\href{https://doi.org/10.1017/S0027763000022698}{General N\'eron desingularization and approximation},
+\emph{Nagoya Math. J.} \textbf{104} (1986), 85--115.
+
+\bibitem{Quillen}
+D.~Quillen,
+\href{https://doi.org/10.1007/BFb0067053}{Higher algebraic $K$-theory I},
+in \emph{Algebraic $K$-Theory I: Higher $K$-Theories},
+Lecture Notes in Mathematics, vol.~341, Springer, Berlin, 1973, 85--147.
+
+\bibitem{Skalit}
+C.~Skalit,
+\href{https://doi.org/10.48550/arXiv.1710.00303}{Regular morphisms and Gersten's conjecture},
+preprint, \href{https://arxiv.org/abs/1710.00303}{arXiv:1710.00303}, 2017.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/07GC}{Tag 07GC} (Popescu)
+and \href{https://stacks.math.columbia.edu/tag/0BGJ}{Tag 0BGJ}
+(resolution of surfaces).
+
+\bibitem{WP}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/grothendieck-serre-sl1-excellent-regular-local-rings-dimension-five}{Grothendieck--Serre for $\SL_1(D)$ over excellent regular local rings of dimension at most five},
+preprint, 2026.
+
+\bibitem{WPinner}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/grothendieck-serre-ramified-mixed-char}{The Grothendieck--Serre conjecture in ramified mixed characteristic for inner type A and for symplectic and unitary groups},
+preprint, 2026.
+
+\bibitem{WPhensel}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/grothendieck-serre-ramified-pgl1-sl1-higher-dimension}{Reduced norms and the Grothendieck--Serre conjecture in ramified mixed characteristic},
+preprint, 2026.
+
+\end{thebibliography}
+\end{document}
